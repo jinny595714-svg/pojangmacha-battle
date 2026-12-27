@@ -2893,6 +2893,59 @@ svg { display: block; }
 }
 /* === V13-END === */
 
+/* === V14-BEGIN: 업그레이드 Lv.3 성장형 상점 카드 · 대결 공정 룰 === */
+.up-list { gap: 5px; }
+.up {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  column-gap: 8px; row-gap: 3px;
+  min-height: 58px; padding: 7px 7px 7px 10px;
+  background: linear-gradient(180deg, #33241a 0%, #2b1d15 100%);
+  border: 1.5px solid rgba(255, 205, 140, .18); border-radius: 13px;
+}
+.up.owned { border-color: rgba(255, 205, 120, .42); background: linear-gradient(180deg, #3a291c 0%, #2d1f16 100%); }
+.up.maxed { border-color: rgba(122, 212, 143, .55); background: linear-gradient(180deg, #26352a 0%, #1e2a21 100%); }
+.up-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.up-name { flex: none; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 15px; line-height: 1.15; color: #FFE7C2; white-space: nowrap; }
+.up.owned .up-name { color: #FFF0D2; }
+.up.maxed .up-name { color: #9BE8B5; }
+.up-dots { flex: none; display: inline-flex; align-items: center; gap: 3px; }
+.up-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #4a382d; border: 1.5px solid rgba(255, 205, 140, .32); box-sizing: border-box; }
+.up-dots i.on { background: linear-gradient(180deg, #FFE08A, #FF9E3C); border-color: #FFE9B0; box-shadow: 0 0 5px rgba(255, 170, 60, .65); }
+.up-badge { flex: none; margin-left: auto; padding: 2px 7px 3px; border-radius: 999px; font-family: 'Jua', sans-serif; font-size: 11.5px; line-height: 1.1; color: #3A2404; background: linear-gradient(180deg, #FFE9A8, #FFB84A); border: 1px solid #FFF3C4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.up.owned .up-badge { background: linear-gradient(180deg, #FFF0B4, #FFC94E); }
+.up.maxed .up-badge { color: #10331B; background: linear-gradient(180deg, #C8FFD6, #7EDB99); border-color: #E6FFEC; }
+.up .up-info { grid-column: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.up .up-info .up-cur,
+.up .up-info .up-nxt,
+.up .up-info .up-max { font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif; font-size: 10.5px; font-weight: 600; line-height: 1.32; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; }
+.up .up-info .up-cur { color: #FFE7C2; }
+.up .up-info .up-nxt { color: #C2A486; }
+.up .up-info .up-cur em,
+.up .up-info .up-nxt em { font-style: normal; font-weight: 800; margin-right: 2px; }
+.up .up-info .up-cur em { color: #FFC96E; }
+.up .up-info .up-nxt em { color: #B8A28C; }
+.up .up-info .up-max { color: #9BE8B5; font-weight: 800; }
+.up .up-buy {
+  grid-column: 2; grid-row: 2; flex: none; min-width: 86px; height: 48px; padding: 0 8px; border-radius: 11px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font-family: 'Jua', sans-serif; font-size: 13.5px; line-height: 1.1; color: #FFF8E8;
+  background: linear-gradient(180deg, #FF9E4E, #C44C1A); border: 1.5px solid #FFD08A; box-shadow: 0 3px 0 #7A2E12;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.up .up-buy small { display: block; font-family: 'Pretendard', sans-serif; font-weight: 800; font-size: 9.5px; line-height: 1.05; color: #FFE7C2; opacity: .9; letter-spacing: .02em; }
+.up .up-buy:active { transform: translateY(2px); box-shadow: 0 1px 0 #7A2E12; }
+.up .up-buy:disabled { background: #43372f; border-color: rgba(255, 205, 140, .18); color: #9d8874; box-shadow: 0 3px 0 #120b08; }
+.up .up-buy:disabled small { color: #9d8874; }
+.up .up-buy:disabled.max { background: linear-gradient(180deg, #4E8F63, #2E6B45); border-color: #9BE8B5; color: #F0FFF4; box-shadow: 0 3px 0 #173A24; font-size: 14px; opacity: 1; }
+.shop-msg { margin: 0; min-height: 16px; font-size: 11.5px; font-weight: 700; color: #9BE8B5; text-align: center; line-height: 1.3; word-break: keep-all; }
+.shop-msg:empty { display: none; }
+.bt-fair {
+  margin: 1px 0 0; padding: 6px 9px; border-radius: 10px;
+  background: rgba(120, 150, 255, .1); border: 1px solid rgba(150, 175, 255, .24);
+  font-size: 11px; font-weight: 700; line-height: 1.35; color: #C9D4FF; text-align: center; word-break: keep-all;
+}
+/* === V14-END === */
+
 </style>
 </head>
 <body>
@@ -4939,9 +4992,10 @@ svg { display: block; }
       <div class="shop-sec">재료 발주 <small id="shopNextTxt">2일차 영업 준비</small></div>
       <p class="shop-free">재료가 떨어져도 자동으로 보충돼요! 발주는 더 넉넉하게 준비하는 재미 요소예요 🛒</p>
       <div class="ing-list" id="ingList"></div>
-      <div class="shop-sec">포장마차 업그레이드 <small>한 번 사면 계속 써요</small></div>
+      <div class="shop-sec">포장마차 업그레이드 <small>최대 Lv.3 · 대결은 효과 OFF</small></div>
       <div class="up-list" id="upList"></div>
       <div class="shop-foot">
+        <p class="shop-msg" id="shopMsg" role="status" aria-live="polite"></p>
         <div class="shop-sum"><span>발주 합계 <b id="shopTotal">₩0</b></span><span>발주 후 현금 <b id="shopLeft">₩0</b></span></div>
         <button class="cta" id="nextDayBtn" type="button">장 봤다! 2일차 영업 시작 →</button>
         <button class="shop-quit" id="shopQuitBtn" type="button">그만하고 접기</button>
@@ -4988,6 +5042,7 @@ svg { display: block; }
           <button type="button" class="bt-dur on" data-sec="120" aria-pressed="true">⏱ 2분</button>
           <button type="button" class="bt-dur" data-sec="180" aria-pressed="false">⏱ 3분</button>
         </div>
+        <p class="bt-fair">⚔️ 대결 중에는 연습 모드의 업그레이드 효과가 적용되지 않아요 (공정 룰)</p>
 
         <button class="bt-primary" id="btCreate" type="button">방 만들기 →</button>
         <div class="bt-or"><span>또는 친구 방에 참가</span></div>
@@ -5102,13 +5157,75 @@ svg { display: block; }
     frymix:  { name: '튀김 재료', icon: 'ic-fry',  price: 500, unit: '개' }
   };
   const ING_IDS = ['tteok', 'eomuk', 'chicken', 'egg', 'sauce', 'soju', 'beer', 'frymix'];
+  /* V14 — 업그레이드 7종 × Lv.3 성장형
+     prices[i] = i+1 단계로 올릴 때의 가격 · effects[i] = i+1 단계 효과 문구 · vals[i] = 실제 계산식 계수
+     · 구버전 저장값 { id: true } / 배열은 normalizeUpLevels() 가 Lv.1 로 자동 변환한다.
+     · ⚔️ 2인 대결 중에는 upLv() 가 항상 0을 돌려줘 개인 업그레이드 효과를 쓰지 않는다(공정 룰). */
+  const MAX_UP_LV = 3;
   const UPGRADES = [
-    { id: 'bigPlate',     name: '큰 철판',       desc: '떡볶이 타는 속도 25% ↓ (열이 고르게)', price: 12000 },
-    { id: 'goldSauce',    name: '황금 양념장',   desc: '닭꼬치 양념을 맞히면 별점 +1 (최대 3)', price: 14000 },
-    { id: 'premiumEomuk', name: '고급 어묵',     desc: '어묵탕 판매가 +₩500', price: 12000 },
-    { id: 'neonSign',     name: '네온 간판',     desc: '모든 팁 +50%', price: 18000 },
-    { id: 'highHeat',     name: '화력 업',       desc: '조리 속도(익힘·젓기) +25%', price: 16000 }
+    { id: 'bigPlate',     name: '큰 철판',
+      effects: ['떡볶이 타는 속도 25% ↓', '떡볶이 타는 속도 40% ↓', '떡볶이 타는 속도 55% ↓'],
+      prices: [12000, 16000, 22000], vals: [0.75, 0.60, 0.45] },
+    { id: 'goldSauce',    name: '황금 양념장',
+      effects: ['양념을 맞히면 별점 +1 (최대 3)', '별점 +1 · 양념을 맞히면 판매가 +₩500', '별점 +1 · 양념을 맞히면 판매가 +₩1,000'],
+      prices: [14000, 18000, 24000], vals: [0, 500, 1000] },
+    { id: 'premiumEomuk', name: '고급 어묵',
+      effects: ['어묵탕 판매가 +₩500', '어묵탕 판매가 +₩1,000', '어묵탕 판매가 +₩1,500'],
+      prices: [12000, 16000, 22000], vals: [500, 1000, 1500] },
+    { id: 'neonSign',     name: '네온 간판',
+      effects: ['별 3개 팁 +50%', '별 3개 팁 +80%', '별 3개 팁 +120%'],
+      prices: [18000, 22000, 30000], vals: [1.5, 1.8, 2.2] },
+    { id: 'highHeat',     name: '화력 업',
+      effects: ['조리 속도(익힘·젓기) +25%', '조리 속도(익힘·젓기) +40%', '조리 속도(익힘·젓기) +55%'],
+      prices: [16000, 20000, 26000], vals: [1.25, 1.40, 1.55] },
+    { id: 'fryPot',       name: '특대 튀김 솥',
+      effects: ['튀김이 노릇해진 뒤 타는 속도 20% ↓', '노릇해진 뒤 타는 속도 32% ↓', '노릇해진 뒤 타는 속도 44% ↓'],
+      prices: [11000, 15000, 21000], vals: [0.80, 0.68, 0.56] },
+    { id: 'vipBulbs',     name: 'VIP 알전구',
+      effects: ['손님 인내심 +8% · 별 3개 팁 +10%', '손님 인내심 +16% · 별 3개 팁 +20%', '손님 인내심 +24% · 별 3개 팁 +30%'],
+      prices: [15000, 20000, 28000], vals: [[0.08, 1.10], [0.16, 1.20], [0.24, 1.30]] }
   ];
+  const UPMAP = {};
+  UPGRADES.forEach(function (u) { u.maxLv = u.prices.length; UPMAP[u.id] = u; });
+  function upNormLevel(id, raw) {
+    const def = UPMAP[id];
+    const max = def ? def.maxLv : MAX_UP_LV;
+    if (raw === true) return 1;                              // 구버전 { id: true } → Lv.1 자동 변환
+    if (raw === false || raw == null) return 0;
+    if (typeof raw === 'number') { const n = Math.floor(raw); return isFinite(n) ? Math.max(0, Math.min(max, n)) : 0; }
+    if (typeof raw === 'string') {
+      if (raw === 'true') return 1; if (raw === 'false' || raw === '') return 0;
+      const n = parseInt(raw, 10); return isFinite(n) ? Math.max(0, Math.min(max, n)) : 0;
+    }
+    return raw ? 1 : 0;
+  }
+  function normalizeUpLevels(raw) {
+    let src = raw;
+    if (Array.isArray(src)) {                                // 구버전 배열 ['bigPlate', ...] · [true, ...] · [{id, level}] 도 Lv. 로 변환
+      const o = {};
+      src.forEach(function (x, i) {
+        if (typeof x === 'string') o[x] = 1;
+        else if (typeof x === 'boolean') { if (i < UPGRADES.length && x) o[UPGRADES[i].id] = 1; }
+        else if (typeof x === 'number') { if (i < UPGRADES.length) o[UPGRADES[i].id] = x; }
+        else if (x && typeof x === 'object' && x.id) o[x.id] = (x.level != null ? x.level : (x.lv != null ? x.lv : 1));
+      });
+      src = o;
+    }
+    const out = {};
+    UPGRADES.forEach(function (u) { out[u.id] = upNormLevel(u.id, src && typeof src === 'object' && !Array.isArray(src) ? src[u.id] : 0); });
+    return out;
+  }
+  function upLv(id) {
+    if (battleMode) return 0;                                // ⚔️ 대결 공정 룰: 개인 업그레이드 효과 OFF
+    const def = UPMAP[id]; if (!def) return 0;
+    return upNormLevel(id, G && G.up ? G.up[id] : 0);
+  }
+  function upVal(id, dflt) {
+    const lv = upLv(id); if (!lv) return dflt;
+    const def = UPMAP[id]; return def && def.vals ? def.vals[lv - 1] : dflt;
+  }
+  function vipPatMul() { const v = upVal('vipBulbs', null); return v ? v[0] : 0; }
+  function vipTipMul() { const v = upVal('vipBulbs', null); return v ? v[1] : 1; }
 
   const MENU_IDS = ['eomuk', 'tteok', 'egg', 'chicken', 'fry', 'night'];
   const MENUDEF = {
@@ -5576,7 +5693,7 @@ svg { display: block; }
   const resStamp = $('#resStamp'), resDay = $('#resDay'), rcRev = $('#rcRev'), rcTip = $('#rcTip'), rcCost = $('#rcCost'), rcWaste = $('#rcWaste'), rcNet = $('#rcNet'), rcNetRow = $('#rcNetRow'), rcCash = $('#rcCash');
   const rcStars = $('#rcStars'), rcStarTxt = $('#rcStarTxt'), rcServed = $('#rcServed'), rcTotal = $('#rcTotal'), rcAvg = $('#rcAvg'), rcDiscard = $('#rcDiscard'), resNext = $('#resNext'), resMainBtn = $('#resMainBtn'), resQuitBtn = $('#resQuitBtn');
   // 상점
-  const shopCash = $('#shopCash'), shopNextTxt = $('#shopNextTxt'), ingList = $('#ingList'), upList = $('#upList'), shopTotal = $('#shopTotal'), shopLeft = $('#shopLeft'), nextDayBtn = $('#nextDayBtn'), shopQuitBtn = $('#shopQuitBtn');
+  const shopCash = $('#shopCash'), shopNextTxt = $('#shopNextTxt'), ingList = $('#ingList'), upList = $('#upList'), shopTotal = $('#shopTotal'), shopLeft = $('#shopLeft'), nextDayBtn = $('#nextDayBtn'), shopQuitBtn = $('#shopQuitBtn'), shopMsgEl = $('#shopMsg');
 
   /* =====================================================
      게임 상태
@@ -5598,8 +5715,9 @@ svg { display: block; }
     }
     if (!Object.keys(G.up).length) {
       G.up = {};
-      UPGRADES.forEach(function (u) { G.up[u.id] = false; });
+      UPGRADES.forEach(function (u) { G.up[u.id] = 0; });
     }
+    G.up = normalizeUpLevels(G.up);
   }
   function saveDay() { Api.save(); }
   function saveCash() { Api.save(); }
@@ -5671,8 +5789,7 @@ svg { display: block; }
         const v = parseInt(state.stock && state.stock[id], 10);
         G.stock[id] = isFinite(v) && v >= 0 ? v : DEFAULT_STOCK[id];
       });
-      G.up = {};
-      UPGRADES.forEach(function (u) { G.up[u.id] = !!(state.upgrades && state.upgrades[u.id]); });
+      G.up = normalizeUpLevels(state.upgrades || state.up || {});   // V14: true/배열 → Lv. 숫자 마이그레이션
       totalServed = state.total_served || 0;
       G.totalSales = Math.max(0, parseInt(state.total_sales, 10) || 0);
       G.stamps = Array.isArray(state.stamps) ? state.stamps.map(function (x) { return parseInt(x, 10) || 0; }).filter(function (x) { return x >= 0; }) : [];
@@ -5987,8 +6104,7 @@ svg { display: block; }
     return ['소주 1 : 맥주 3', '황금비율'];
   }
   function orderPrice(o) {
-    const up = G.up;
-    if (o.menu === 'eomuk') return (o.skewers === 3 ? 3500 : 2500) + (up.premiumEomuk ? 500 : 0);
+    if (o.menu === 'eomuk') return (o.skewers === 3 ? 3500 : 2500) + upVal('premiumEomuk', 0);
     if (o.menu === 'tteok') return 3500 + (o.tteok - 2) * 500 + (o.spicy === '매운' ? 500 : 0);
     if (o.menu === 'egg') return 5000;
     if (o.menu === 'chicken') return o.count === 2 ? 4500 : 2500;
@@ -6087,7 +6203,7 @@ svg { display: block; }
   function tickStation(m, dt) {
     const k = G.k[m];
     if (!k) return;
-    const high = G.up.highHeat ? 1.25 : 1;
+    const high = upVal('highHeat', 1);
     if (m === 'eomuk') {
       if (k._pour > 0) k._pour = Math.max(0, k._pour - dt);
       if (k._splash > 0) k._splash = Math.max(0, k._splash - dt);
@@ -6097,7 +6213,7 @@ svg { display: block; }
       if (!k.active) return;
       const p = (k.power || 0) / 100;
       if (p > 0) {
-        const plate = G.up.bigPlate ? 0.75 : 1;
+        const plate = upVal('bigPlate', 1);
         if (k.stir) k.glaze = Math.min(100, k.glaze + (9 + 21 * p) * high * dt);
         k.burn = Math.min(100, k.burn + (2.2 + 10.8 * p) * plate * dt);
         if (k.burn >= 100) {
@@ -7203,7 +7319,7 @@ svg { display: block; }
      ===================================================== */
   function evalDish(m, o) {
     const k = G.k[m];
-    let stars = 3; const issues = []; const notes = []; let tipMul = 1;
+    let stars = 3; const issues = []; const notes = []; let tipMul = 1; let sauceMatch = false;
     if (m === 'eomuk') {
       if (k.skewers !== o.skewers) { stars--; issues.push(k.skewers < o.skewers ? '어묵이 모자라요' : '어묵이 너무 많아요'); }
       const wMu = o.topping === '무' || o.topping === '무+파';
@@ -7228,7 +7344,8 @@ svg { display: block; }
       const sauceOk = k.sauceCount > 0 && k.flavor === o.flavor;
       if (k.sauceCount === 0) { stars--; issues.push('양념을 안 발랐어요'); }
       else if (k.flavor !== o.flavor) { stars--; issues.push('양념이 주문과 달라요'); }
-      if (sauceOk && G.up.goldSauce) { stars++; notes.push('황금 양념장!'); }
+      sauceMatch = sauceOk;
+      if (sauceOk && upLv('goldSauce') >= 1) { stars++; notes.push('황금 양념장!'); }
     } else if (m === 'egg') {
       const want = o.toppings.slice().sort().join(',');
       const have = ['파', '치즈', '김'].filter(function (t) { return k.tops[t]; }).sort().join(',');
@@ -7264,7 +7381,7 @@ svg { display: block; }
       else { stars = Math.min(stars, 1); issues.push(share < 0.15 ? '너무 묽어요 · 소주가 부족' : '소주가 너무 셉니다'); }
     }
     stars = Math.max(1, Math.min(3, stars));
-    return { stars: stars, issues: issues, notes: notes, tipMul: tipMul };
+    return { stars: stars, issues: issues, notes: notes, tipMul: tipMul, sauceMatch: sauceMatch };
   }
 
   function serveDish(m) {
@@ -7272,11 +7389,12 @@ svg { display: block; }
     const c = customerFor(m);
     if (!c) return;
     const res = evalDish(m, c.order);
-    const price = orderPrice(c.order);
+    let price = orderPrice(c.order);
+    if (m === 'chicken' && res.sauceMatch) price += upVal('goldSauce', 0);   // Lv.2 +₩500 · Lv.3 +₩1,000
     const cost = dishCost(m);
     let pay = price, tip = 0;
     if (res.stars <= 1) pay = Math.round(price * 0.8 / 100) * 100;
-    if (res.stars === 3) tip = Math.round(price * 0.15 * res.tipMul * (G.up.neonSign ? 1.5 : 1) / 100) * 100;
+    if (res.stars === 3) tip = Math.round(price * 0.15 * res.tipMul * upVal('neonSign', 1) * vipTipMul() / 100) * 100;
     const st = G.stats;
     st.revenue += pay; st.tips += tip; st.costSold += cost; st.served++;
     st.stars.push(res.stars);
@@ -7437,7 +7555,7 @@ svg { display: block; }
       const pool = CHARACTERS.slice(0, 5).filter(function (x) { return usedCh.indexOf(x.id) < 0; });
       ch = pool.length ? rand(pool) : rand(CHARACTERS.slice(0, 5));
     }
-    const maxPat = patienceFor(G.day) * (0.92 + Math.random() * 0.16);
+    const maxPat = patienceFor(G.day) * (0.92 + Math.random() * 0.16) * (1 + vipPatMul());
     const c = { id: ++G.custSeq, slot: slot, ch: ch, order: order, maxPat: maxPat, pat: maxPat, state: 'wait', el: null };
     G.customers[slot] = c;
     renderSlot(slot);
@@ -7530,6 +7648,7 @@ svg { display: block; }
   }
   function startDay(day) {
     releaseHolds();
+    if (G.openMenu) { try { closeCook(); } catch (e) {} }
     G.day = day;
     G.over = false;
     G.stats = { revenue: 0, tips: 0, costSold: 0, wasteCost: 0, served: 0, missed: 0, stars: [], discards: 0, star3: 0 };
@@ -7634,6 +7753,7 @@ svg { display: block; }
   }
   function goTitle() {
     releaseHolds();
+    if (G.openMenu) { try { closeCook(); } catch (e) {} }
     loadSave();
     setScreen('title');
     G.openMenu = null; app.dataset.cook = 'off';
@@ -7647,8 +7767,38 @@ svg { display: block; }
   function openShop() {
     G.basket = {};
     ING_IDS.forEach(function (id) { G.basket[id] = 0; });
+    if (shopMsgEl) shopMsgEl.textContent = '';
     renderShop();
     setScreen('shop');
+  }
+  function shopUpCardHTML(up, total) {
+    const lv = upNormLevel(up.id, G.up[up.id]);
+    const max = up.maxLv;
+    const isMax = lv >= max;
+    const nextLv = Math.min(max, lv + 1);
+    const cost = isMax ? 0 : up.prices[lv];
+    const afford = !isMax && (G.cash - total >= cost);
+    const badge = isMax ? 'Lv.' + max + ' MAX' : 'Lv.' + lv + ' → Lv.' + nextLv;
+    let dots = '';
+    for (let i = 0; i < max; i++) dots += '<i' + (i < lv ? ' class="on"' : '') + '></i>';
+    let eff = '';
+    if (lv > 0) eff += '<span class="up-cur"><em>현재 Lv.' + lv + '</em>' + up.effects[lv - 1] + '</span>';
+    if (isMax) eff += '<span class="up-max">MAX 완성! 더 올릴 단계가 없어요</span>';
+    else eff += '<span class="up-nxt"><em>' + (lv > 0 ? '다음 Lv.' + nextLv : 'Lv.1 효과') + '</em>' + up.effects[lv] + '</span>';
+    let btn;
+    if (isMax) {
+      btn = '<button class="up-buy max" type="button" disabled aria-label="' + up.name + ' 최고 단계 달성">MAX ✓</button>';
+    } else {
+      btn = '<button class="up-buy" type="button" data-up="' + up.id + '"' + (afford ? '' : ' disabled') +
+        ' aria-label="' + up.name + ' Lv.' + nextLv + ' 업그레이드 ' + won(cost) + '">' +
+        '<small>Lv.' + nextLv + '</small>' + won(cost) + '</button>';
+    }
+    return '<div class="up' + (lv > 0 ? ' owned' : '') + (isMax ? ' maxed' : '') + '" data-up-id="' + up.id + '" data-lv="' + lv + '">' +
+      '<div class="up-head"><b class="up-name">' + up.name + '</b>' +
+        '<span class="up-dots" role="img" aria-label="Lv.' + lv + ' / ' + max + '">' + dots + '</span>' +
+        '<span class="up-badge">' + badge + '</span></div>' +
+      '<div class="up-info">' + eff + '</div>' + btn +
+    '</div>';
   }
   function renderShop() {
     const total = basketTotal();
@@ -7672,14 +7822,7 @@ svg { display: block; }
     });
     ingList.innerHTML = h;
     let u = '';
-    UPGRADES.forEach(function (up) {
-      const owned = !!G.up[up.id];
-      const afford = G.cash - total >= up.price;
-      u += '<div class="up' + (owned ? ' owned' : '') + '">' +
-        '<div class="up-info"><b>' + up.name + '</b><span>' + up.desc + '</span></div>' +
-        '<button class="up-buy" type="button" data-up="' + up.id + '"' + (owned || !afford ? ' disabled' : '') + '>' + (owned ? '보유 중 ✓' : won(up.price)) + '</button>' +
-      '</div>';
-    });
+    UPGRADES.forEach(function (up) { u += shopUpCardHTML(up, total); });
     upList.innerHTML = u;
     shopTotal.textContent = won(total);
     shopLeft.textContent = won(G.cash - total);
@@ -7695,13 +7838,18 @@ svg { display: block; }
     renderShop();
   }
   function buyUpgrade(id) {
-    const up = UPGRADES.find(function (u) { return u.id === id; });
-    if (!up || G.up[id]) return;
-    if (G.cash - basketTotal() < up.price) { Sound.nope(); return; }
-    G.cash -= up.price;
-    G.up[id] = true;
+    const up = UPMAP[id];
+    if (!up) return;
+    const cur = upNormLevel(id, G.up[id]);
+    if (cur >= up.maxLv) return;
+    const cost = up.prices[cur];
+    if (G.cash - basketTotal() < cost) { Sound.nope(); return; }
+    G.cash -= cost;
+    G.up[id] = cur + 1;
     saveUp(); saveCash();
+    try { Api.saveNow(); } catch (e) {}
     Sound.golden();
+    if (shopMsgEl) shopMsgEl.textContent = '✨ ' + up.name + ' Lv.' + (cur + 1) + (cur + 1 >= up.maxLv ? ' MAX 달성!' : ' 업그레이드 완료!');
     renderShop();
   }
   function applyShopAndNext() {
@@ -8201,7 +8349,7 @@ svg { display: block; }
         } else S.rot *= Math.exp(-dt * 7);
         if (v.stirring) v.lastStir = ts;
         if (v.pendingAngle > 0 || v.pendingDist > 0) {
-          const p = stationPower('tteok') / 100; const high = G.up.highHeat ? 1.25 : 1;
+          const p = stationPower('tteok') / 100; const high = upVal('highHeat', 1);
           if (k.active && k.tteok > 0 && k.sauce > 0 && !k.burnt) {
             k.glaze = Math.min(100, k.glaze + v.pendingAngle * (p > 0 ? 0.034 : 0.011) * high + v.pendingDist * (p > 0 ? 0.005 : 0.0016));
             if (p > 0) k.burn = Math.max(0, k.burn - (1.3 + 2.8 * p) * dt);
@@ -8214,7 +8362,7 @@ svg { display: block; }
           if (!v.t0) v.t0 = ts;
           const st = v.lastStir > 0 && v.lastStir < 1e8 ? (ts - v.lastStir) / 1000 : Math.max(0, (ts - v.t0) / 1000 - 1.2);
           if (p > 0 && st > 1.5) {
-            k.burn = Math.min(100, k.burn + (0.9 + 3.4 * p) * dt);
+            k.burn = Math.min(100, k.burn + (0.9 + 3.4 * p) * upVal('bigPlate', 1) * dt);
             v.idle = st;
             if (st > 2.6 && v.lastStir > 0) warn('바닥이 눌어붙어요! 나무 스푼으로 휘저어요', 'tteokstick', 5200);
             if (k.burn >= 100 && !k.burnt) {
@@ -9368,10 +9516,14 @@ svg { display: block; }
       v.lift += ((v.liftT || 0) - (v.lift || 0)) * Math.min(1, dt * 13);
       if (!k.active && !v.items.length) return;
       const p = clamp(k.power || 0, 0, 100) / 100;
+      const potMul = upVal('fryPot', 1);
       let maxD = 0;
       for (let i = 0; i < v.items.length; i++) {
         const it = v.items[i];
-        if (!it.out && !k.burnt && p > 0) it.d += dt * (2 + 21 * p);
+        if (!it.out && !k.burnt && p > 0) {
+          const base = dt * (2 + 21 * p);
+          it.d += it.d < 70 ? base : base * potMul;   // 특대 튀김 솥: 노릇해진 뒤 탐 속도 ↓
+        }
         if (it.d > maxD) maxD = it.d;
       }
       if (!k.burnt && maxD >= 142) {
@@ -10420,7 +10572,10 @@ svg { display: block; }
       _helpOpen = true;
       helpEl.classList.add('open');
       helpEl.removeAttribute('aria-hidden');
-      try { if (Sound && Sound.updateBeds) { Sound.updateBeds(0.016, {}); Sound.tap(); } } catch (e) {}
+      try {
+        if (Sound && Sound.updateBeds) { Sound.updateBeds(0.016, {}); Sound.tap(); }
+        if (!battleMode && Sound && Sound.heat) Sound.heat(0);
+      } catch (e) {}
       const x = $('#v8HelpClose');
       if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
     }
@@ -10431,7 +10586,7 @@ svg { display: block; }
       try { Sound.tap(); } catch (e) {}
       refreshLayout();
     }
-    function pauseTick() { return _helpOpen || _rankModalOpen; }
+    function pauseTick() { return !battleMode && (_helpOpen || _rankModalOpen); }   // V14: 대결 중 도움말을 열어도 시간·손님은 그대로 흐른다(공정)
 
     /* ---------- 8. 열기/닫기/프레임 ---------- */
     function onOpen(m) {
@@ -11801,6 +11956,7 @@ svg { display: block; }
     let emojiLastAt = 0;
     let emojiHideT = 0;
     let finalPending = false;
+    let finalRetryT = 0, finalRetryCount = 0;
     let rematchBusy = false;
     let pollTimer = 0, syncTimer = 0, uiTimer = 0, soonTimer = 0, startTimer = 0, countTimer = 0, finishTimer = 0;
     let pollBusy = false, syncBusy = false;
@@ -11821,6 +11977,14 @@ svg { display: block; }
     function inviteLink(code) {
       const base = location.origin + location.pathname.replace(/\/index\.html$/, '/');
       return base + '?room=' + code;
+    }
+    function setUrlRoom(code) {
+      // 방에 들어가면 주소에도 ?room=CODE 를 남겨 새로고침해도 같은 방으로 이어지게 한다
+      try {
+        const u = new URL(location.href);
+        if (code) u.searchParams.set('room', code); else u.searchParams.delete('room');
+        history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash));
+      } catch (e) {}
     }
     function urlRoomCode() {
       try { return cleanCode(new URLSearchParams(location.search).get('room') || ''); } catch (e) { return ''; }
@@ -11862,6 +12026,7 @@ svg { display: block; }
       clearTimeout(startTimer); startTimer = 0;
       clearInterval(countTimer); countTimer = 0;
       clearInterval(finishTimer); finishTimer = 0;
+      clearTimeout(finalRetryT); finalRetryT = 0; finalRetryCount = 0;
       pollBusy = false; syncBusy = false; finalPending = false;
     }
     function startPolling(ms) {
@@ -11964,6 +12129,7 @@ svg { display: block; }
       resetLocalStats();
       phase = PH.WAITING;
       saveSession();
+      setUrlRoom(d.code);
     }
 
     function onCreate() {
@@ -12047,6 +12213,7 @@ svg { display: block; }
       hideResult();
       if (el.countdown) el.countdown.hidden = true;
       clearSession();
+      setUrlRoom('');
       hideBattleHud();
       if (wasBattle) restoreSoloView();
       closeLobby();
@@ -12059,7 +12226,10 @@ svg { display: block; }
     function onRoom(r) {
       if (!r || !session) return;
       room = r;
-      if (r.players.length === 1 && (phase === PH.WAITING || phase === PH.IDLE)) mySlot = 0;
+      // 상대가 나가서 내가 0번 자리로 당겨지면 session.slot 도 함께 맞춘다 (리매치·재접속 대비)
+      if (r.players.length === 1 && (mySlot !== 0 || session.slot !== 0)) {
+        mySlot = 0; session.slot = 0; saveSession();
+      }
 
       // 1) 결과 화면에서 상대가 리매치 → 방이 다시 waiting
       if (phase === PH.RESULT && r.status === 'waiting') {
@@ -12195,7 +12365,7 @@ svg { display: block; }
       G.openMenu = null;
       app.dataset.cook = 'off';
       slotEls.forEach(function (s, i) { if (s) renderSlot(i); });
-      footHint.textContent = '⚔️ 2인 대결! 서빙할수록 매출 UP — 상대와 매출을 겨뤄요!';
+      footHint.textContent = '⚔️ 2인 대결! 업그레이드 없이 실력 승부 — 서빙할수록 매출 UP!';
       dockSig = '';
       setScreen('play');
       updateHud(false);
@@ -12247,6 +12417,7 @@ svg { display: block; }
       if (isFinal) body.final = true;
       return apiCall('sync', { body: body }).then(function (d) {
         syncBusy = false;
+        if (isFinal) finalRetryCount = 0;
         if (d && d.room) {
           if (phase === PH.PLAYING || phase === PH.FINISHING || phase === PH.RESULT) {
             room = d.room;
@@ -12263,8 +12434,18 @@ svg { display: block; }
         return d;
       }).catch(function (e) {
         syncBusy = false;
+        const retryFinal = isFinal || finalPending;
         if (finalPending) { finalPending = false; }
-        if (e && e.status === 404) handleRoomGone();
+        if (e && e.status === 404) { handleRoomGone(); return null; }
+        // 최종 점수 전송이 끊겨도 몇 번 다시 보내 결과가 stale 로 남지 않게 한다
+        if (retryFinal && phase === PH.FINISHING && finalRetryCount < 8) {
+          finalRetryCount++;
+          clearTimeout(finalRetryT);
+          finalRetryT = setTimeout(function () {
+            finalRetryT = 0;
+            if (phase === PH.FINISHING) sendSync(true);
+          }, 450);
+        }
         return null;
       });
     }
@@ -12298,6 +12479,7 @@ svg { display: block; }
       el.bhOpFill.style.width = Math.max(0, Math.min(100, opSales / mx * 100)).toFixed(1) + '%';
       let lead = '매출 대결 중…', cls = '';
       if (!op) lead = '상대를 기다리는 중…';
+      else if (op.connected === false) { lead = '상대 연결이 잠시 끊겼어요… 기다리는 중'; cls = 'behind'; }
       else if (stats.sales > opSales) { lead = '내가 앞서는 중! 🔥 +' + won(stats.sales - opSales); cls = 'ahead'; }
       else if (stats.sales < opSales) { lead = '상대가 앞서는 중… +' + won(opSales - stats.sales); cls = 'behind'; }
       else lead = '팽팽한 승부! 동점';
@@ -12370,6 +12552,7 @@ svg { display: block; }
       try { Sound.heat(0); } catch (e) {}
       try { Sound.ding(); } catch (e) {}
       if (el.bhTimer) el.bhTimer.textContent = '00:00';
+      finalRetryCount = 0;
       sendSync(true);   // 최종 점수 밀어넣기 (진행 중이던 요청이 있으면 끝난 뒤 자동 재전송)
       clearInterval(finishTimer);
       finishTimer = setInterval(pollState, 350);
@@ -12397,6 +12580,7 @@ svg { display: block; }
     function showResult(r) {
       if (phase === PH.RESULT) { renderResult(r); return; }
       phase = PH.RESULT;
+      clearTimeout(finalRetryT); finalRetryT = 0;
       clearInterval(finishTimer); finishTimer = 0;
       clearInterval(pollTimer); pollTimer = 0;
       startPolling(1000);
@@ -12491,6 +12675,7 @@ svg { display: block; }
         if (phase === PH.RESULT) {
           el.brCopyNote.dataset.keep = '1';
           el.brCopyNote.textContent = e.message || '리매치를 준비하지 못했어요.';
+          setTimeout(function () { delete el.brCopyNote.dataset.keep; }, 2500);
         } else setRoomMsg(e.message || '리매치를 준비하지 못했어요.');
       });
     }
@@ -12510,6 +12695,7 @@ svg { display: block; }
       const s = session;
       stopAllTimers();
       clearSession();
+      setUrlRoom('');
       session = null; room = null; phase = PH.IDLE; mySlot = 0;
       resetLocalStats();
       lastResult = null;
@@ -12670,6 +12856,9 @@ svg { display: block; }
   // 디버그/테스트용 노출(개발 확인)
   window.__poja = {
     G: G, Api: Api, V10: V10, V11: V11, Battle: Battle, STAGES: STAGES, focusTable: V10.focusTable, addSales: function (n) { G.totalSales = Math.max(0, (G.totalSales || 0) + n); V10.checkStamps(); V10.updateHud(); },
+    UPGRADES: UPGRADES, UPMAP: UPMAP, upLv: upLv, upVal: upVal, upNormLevel: upNormLevel, normalizeUpLevels: normalizeUpLevels,
+    orderPrice: orderPrice, openShop: openShop, renderShop: renderShop, buyUpgrade: buyUpgrade, shopUpCardHTML: shopUpCardHTML,
+    tickStation: tickStation, patienceFor: patienceFor,
     startDay: startDay, endDay: endDay, openStation: openStation, useStock: useStock, retrigger: retrigger, saveStock: saveStock,
     V6: V6, V7: V7, V8: V8, Sound: Sound, serveDish: serveDish, discardDish: discardDish, evalDish: evalDish, newStation: newStation,
     setPower: setPower, paintFireBar: paintFireBar, applyHeatVisual: applyHeatVisual, closeCook: closeCook,
@@ -12821,6 +13010,7 @@ svg { display: block; }
       avgFrameMs: Math.round((P3D.perf && P3D.perf.avg ? P3D.perf.avg : 0) * 1000),
       steamAlive: steamAlive,
       lastError: P3D.lastError || '',
+      vipLv: P3D.vipLv || 0,
       seats: seats.map(function (s) {
         return { index: s.index, mode: s.mode, cid: s.cid, charId: s.charId, food: s.foodMenu || '', x: s.group ? +s.group.position.x.toFixed(4) : 0 };
       }),
@@ -12923,6 +13113,7 @@ svg { display: block; }
     if (!hasWebGL()) { fallback('webgl_unavailable'); return; }
     setStatus('loading');
     loadThree().then(function (res) {
+      if (disposed) return;   // 로딩 중 강제 폴백된 경우 늦게 도착한 CDN 으로 되살아나지 않게
       if (!res.THREE) { fallback('cdn_failed'); return; }
       THREE = res.THREE;
       P3D.cdn = res.url;
@@ -14053,18 +14244,30 @@ svg { display: block; }
     P3D._steamAlive = alive;
   }
 
-  function updateBulbs(time) {
+  function updateBulbs(time, vipLv) {
     var w = world;
     if (!w) return;
+    var boost = 1 + 0.16 * (vipLv || 0);   // VIP 알전구 업그레이드: 알전구 후광이 단계만큼 밝고 넓어진다
     for (var i = 0; i < w.bulbs.length; i++) {
       var b = w.bulbs[i];
       var tw = 0.5 + 0.5 * Math.sin(time * 2.6 + b.phase);
-      b.halo.material.opacity = 0.34 + 0.26 * tw;
-      var sc = 0.21 + 0.055 * tw;
+      b.halo.material.opacity = Math.min(1, (0.34 + 0.26 * tw) * boost);
+      var sc = (0.21 + 0.055 * tw) * (1 + 0.10 * (vipLv || 0));
       b.halo.scale.set(sc, sc, 1);
     }
     if (w.starMat) w.starMat.opacity = 0.72 + 0.22 * Math.sin(time * 1.7);
     if (w.moonHalo) w.moonHalo.material.opacity = 0.45 + 0.12 * Math.sin(time * 1.1 + 0.5);
+  }
+
+  function vipUpLv() {
+    try {
+      var P = window.__poja;
+      if (!P || !P.G || app.classList.contains('battle-mode')) return 0;   // 대결 중에는 업그레이드 미적용
+      var u = P.G.up && P.G.up.vipBulbs;
+      var n = typeof u === 'number' ? u : (u === true ? 1 : 0);
+      if (!isFinite(n)) n = 0;
+      return Math.max(0, Math.min(3, Math.floor(n)));
+    } catch (e) { return 0; }
   }
 
   /* =========================================================
@@ -14092,7 +14295,9 @@ svg { display: block; }
       syncState(dt);
       for (var i = 0; i < 3; i++) updateSeat(seats[i], dt, now);
       updateSteam(dt);
-      updateBulbs(now);
+      var vipLv = vipUpLv();
+      P3D.vipLv = vipLv;
+      updateBulbs(now, vipLv);
     } catch (e) { P3D.lastError = String(e && e.message ? e.message : e); }
 
     // 미세한 숨결 패럴랙스 (0.4px 수준 — 말풍선 정렬 안정 유지)
