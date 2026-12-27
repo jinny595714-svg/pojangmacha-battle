@@ -1,0 +1,76 @@
+# 🍢 지니의 심야 포장마차 — ⚔️ 2인 매출 대결
+
+〈지니의 심야 포장마차〉 v11을 기반으로 **같은 링크로 둘이 접속해 2분/3분 동안 매출을 겨루는** 가벼운 웹 게임입니다.
+혼자 하면 기존처럼 연습 모드(브라우저에 자동 저장), `⚔️ 2인 대결`을 누르면 1초 폴링으로 실시간 대결을 합니다.
+
+- `public/index.html` — 게임 전체 (한 파일, 외부 라이브러리 없음)
+- `api/room.js` — 대결 방 API (Vercel Serverless 함수, 외부 패키지 없음)
+- `scripts/local-server.mjs` — 내 컴퓨터에서 미리 해 보는용 로컬 서버
+
+---
+
+## 1) 내 컴퓨터에서 먼저 해 보기 (선택)
+
+```bash
+node scripts/local-server.mjs
+# → 브라우저에서 http://127.0.0.1:8788/ 열기
+```
+
+## 2) GitHub 저장소 만들기
+
+1. github.com → **New repository**
+2. 이름: **`pojangmacha-battle`** (Public 또는 Private 모두 가능)
+3. README·.gitignore는 추가하지 말고 **Create repository**
+4. 이 폴더에서 아래 명령을 그대로 붙여넣기
+
+```bash
+git remote add origin https://github.com/<내깃허브아이디>/pojangmacha-battle.git
+git push -u origin main
+```
+
+## 3) Vercel에 올리기 (무료)
+
+1. vercel.com → **Add New… → Project**
+2. **Import Git Repository** → `pojangmacha-battle` 선택
+3. 설정은 그대로 두고 **Deploy** (Framework: Other, Output Directory: `public` — `vercel.json`에 이미 적혀 있음)
+4. 1분 뒤 `https://pojangmacha-battle.vercel.app` 같은 주소가 나옵니다.
+
+> ⚠️ **Upstash Redis를 연결하지 않으면** 방 저장이 그 서버 인스턴스의 메모리에만 남습니다.
+> Vercel은 요청이 여러 인스턴스로 나뉠 수 있어서, 실제로 두 사람이 안정적으로 대결하려면 아래 4)를 권장합니다.
+
+## 4) (권장) Upstash Redis 무료 연결 — 2분이면 끝
+
+1. vercel.com → 이 프로젝트 → **Storage → Create Database → Upstash Redis** (또는 upstash.com에서 무료 DB 생성)
+2. 프로젝트에 연결하면 환경변수 `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`
+   (Vercel KV 이름이면 `KV_REST_API_URL`, `KV_REST_API_TOKEN`)이 자동으로 들어갑니다.
+3. **Deployments → ⋯ → Redeploy** 한 번 누르면 적용 끝.
+4. 방 데이터는 **2시간(TTL)** 뒤 자동 삭제됩니다.
+
+---
+
+## 5) 노는 법
+
+1. **⚔️ 2인 대결** → 닉네임(최대 10자) → 제한 시간 **2분 / 3분** → **방 만들기**
+2. **초대 링크 복사** → 친구에게 보내기 (`https://…/?room=ABCD`)
+3. 친구가 링크를 열고 **참가** → 둘 다 **준비 완료** → **3 · 2 · 1 · 영업 시작!**
+4. 2분(또는 3분) 동안 직접 조리해 서빙! 상단 바에서 실시간 매출 비교, 🔥😂👏⚡ 이모지로 응원/도발
+5. 끝나면 **🎉 승리! / 😅 아쉽다! / 🤝 무승부!** 결과 카드 → **한 판 더!(리매치)** · **결과 문구 복사**
+
+- 동점이면 **서빙 수**가 많은 쪽이 승리, 그래도 같으면 무승부예요.
+- 연습 모드 기록(일차·순수익·도장)은 대결 중에 건드리지 않습니다.
+
+---
+
+## API 메모 (개발용)
+
+| 요청 | 본문 | 결과 |
+|---|---|---|
+| `POST /api/room?action=create` | `{ nickname, durationSec }` | `{ code, playerId, slot, room }` |
+| `POST /api/room?action=join` | `{ code, nickname }` | `{ code, playerId, slot, room }` |
+| `POST /api/room?action=ready` | `{ code, playerId, ready }` | `{ room }` (둘 다 ready → `startAt = now + 3500`) |
+| `POST /api/room?action=sync` | `{ code, playerId, sales, served, combo, bestCombo?, emoji?, final? }` | `{ room }` |
+| `GET /api/room?action=state&code=XXXX` | – | `{ room }` |
+| `POST /api/room?action=rematch` | `{ code, playerId }` | `{ room }` (점수 초기화 후 waiting) |
+| `POST /api/room?action=leave` | `{ code, playerId }` | `{ room }` (방 나가기) |
+
+모든 응답에 `storage: "redis" | "memory"` 와 `serverNow`(서버 ms)가 포함됩니다.

@@ -1,0 +1,14 @@
+{
+  "name": "pojangmacha-battle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "지니의 심야 포장마차 — ⚔️ 2인 매출 대결 (Vercel 정적 웹 + Serverless API)",
+  "scripts": {
+    "dev": "node scripts/local-server.mjs",
+    "start": "node scripts/local-server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
