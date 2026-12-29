@@ -3104,8 +3104,9 @@ svg { display: block; }
 .app[data-v15="on"] .cook-stage.v15-zoomed .v8-layer { opacity: 0; }
 .app[data-v15="on"] .cook-stage.v15-zoomed .v8-layer .v8-tag-btn { pointer-events: none; }
 .cook-stage svg .v7-fi-body .v15-blob, .cook-stage svg .v7-raw .v15-blob { stroke-width: 1.05; }
-/* V7 상태 배지가 새 쉼터(기름 빼기 망)와 겹치지 않게 무대 위쪽으로 */
-.app[data-v15="on"][data-cook="on"] .cook-stage .v7-badge { bottom: auto; top: 52px; }
+/* V7 상태 배지: 쉼터(기름 빼기 망)·뒤쪽 선반 줄과 겹치지 않게 선반 그늘 바로 아래 벽면에 배치.
+   선반 위치는 무대 비율에 따라 달라지므로 JS(updateBadgeTop)가 실측해 --v15-badge-top 을 넣어 준다. */
+.app[data-v15="on"][data-cook="on"] .cook-stage .v7-badge { bottom: auto; top: var(--v15-badge-top, 84px); }
 .app[data-v15="on"] .cook-stage.v15-zoomed .v7-badge { top: auto; bottom: 46px; }
 
 /* ---------- 5. 닭꼬치 — 사람 손(붓질·뒤집기) ---------- */
@@ -6413,12 +6414,14 @@ svg { display: block; }
     }
     return { menu: 'night' };
   }
+  const FRY_ORDER_KO = { shrimp: '새우튀김', gim: '김말이', squid: '오징어튀김', sweet: '고구마튀김', potato: '고구마튀김' };
+  function fryOrderLabel(t) { return FRY_ORDER_KO[t] || t; }
   function orderText(o) {
     if (o.menu === 'eomuk') return ['꼬치 ' + o.skewers + '개', o.topping === '무+파' ? '무+파 토핑' : o.topping + ' 넣고'];
     if (o.menu === 'tteok') return ['떡 ' + o.tteok + '개', '어묵 ' + o.eomuk + '개', o.spicy + '맛'];
     if (o.menu === 'egg') return [o.toppings.join(' + ') + ' 토핑'];
     if (o.menu === 'chicken') return ['꼬치 ' + o.count + '개', o.flavor + ' 양념'];
-    if (o.menu === 'fry') return o.items.slice();
+    if (o.menu === 'fry') return o.items.map(fryOrderLabel);
     return ['소주 1 : 맥주 3', '황금비율'];
   }
   function orderPrice(o) {
@@ -7672,7 +7675,7 @@ svg { display: block; }
       else if (k.burn >= 55) { stars--; issues.push('살짝 탄 맛이 나요'); }
     } else if (m === 'fry') {
       const v = k.v6; const its = (v && v.items) || [];
-      const want = (o.items || []).slice();
+      const want = (o.items || []).map(fryOrderLabel);
       const have = its.map(function (it) { return V7.fryNames[it.kind]; });
       for (let i = 0; i < want.length; i++) {
         const ix = have.indexOf(want[i]);
@@ -7866,6 +7869,7 @@ svg { display: block; }
     c.el = el.querySelector('.cust');
   }
   function spawnCustomer(slot, order) {
+    if (order && order.menu === 'fry' && order.items) order.items = order.items.map(fryOrderLabel);
     const usedCh = G.customers.filter(Boolean).map(function (c) { return c.ch.id; });
     let ch;
     if (G.day >= 2 && Math.random() < 0.22) ch = CHARACTERS[5];
@@ -13543,6 +13547,33 @@ svg { display: block; }
   var backdropEl = document.getElementById('v15Backdrop');
   if (backdropEl && !backdropEl.firstElementChild) backdropEl.innerHTML = backdropHTML();
 
+  /* 상태 배지(진행 중…/완성! 등)가 뒤쪽 선반 줄·그늘과 겹치지 않도록,
+     선반 그늘 바로 아래 벽면에 내려 놓는다. 선반 높이는 무대 비율(slice)에 따라 달라지므로
+     배경 SVG의 실제 화면 좌표(getScreenCTM)로 재서 --v15-badge-top 을 넣는다. */
+  function updateBadgeTop() {
+    var svg = backdropEl && backdropEl.firstElementChild;
+    if (!svg || !svg.getScreenCTM) return;
+    var sr = cookStage.getBoundingClientRect();
+    if (!(sr.height > 0)) return;
+    var ctm = svg.getScreenCTM(); if (!ctm) return;
+    var yOf = function (uy) { return (ctm.d * uy + ctm.f) - sr.top; };
+    var shelfBottom = yOf(81);   // 선반 판(62~72) + 아래 그늘(72~81)
+    var deckTop = yOf(118);      // 원목 작업대 시작선
+    var top = Math.max(53, Math.round(shelfBottom + 6));
+    top = Math.min(top, Math.max(53, Math.round(deckTop - 32)));  // 무대가 낮은 화면에선 기존 위치 유지
+    cookStage.style.setProperty('--v15-badge-top', top + 'px');
+  }
+  var badgeTopRaf = 0;
+  function scheduleBadgeTop() {
+    if (badgeTopRaf) return;
+    badgeTopRaf = raf(function () { badgeTopRaf = 0; updateBadgeTop(); });
+  }
+  window.addEventListener('resize', scheduleBadgeTop, { passive: true });
+  window.addEventListener('orientationchange', scheduleBadgeTop, { passive: true });
+  if (window.ResizeObserver) { try { new ResizeObserver(scheduleBadgeTop).observe(cookStage); } catch (e) {} }
+  scheduleBadgeTop();
+  V15.updateBadgeTop = updateBadgeTop;
+
   var ptT = { x: 0, y: 0 }, ptC = { x: 0, y: 0 }, lastApplied = { x: 9, y: 9 };
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
@@ -14121,7 +14152,7 @@ svg { display: block; }
   // V8 열기/닫기 훅 (확대 상태 초기화)
   if (P.V8 && !P.V8._v15) {
     var origOpen = P.V8.onOpen, origClose = P.V8.onClose;
-    P.V8.onOpen = function (m) { origOpen.call(P.V8, m); try { resetForMenu(m, lastMenu); } catch (e) {} lastMenu = m; };
+    P.V8.onOpen = function (m) { origOpen.call(P.V8, m); try { resetForMenu(m, lastMenu); } catch (e) {} try { scheduleBadgeTop(); } catch (e) {} lastMenu = m; };
     P.V8.onClose = function () { origClose.call(P.V8); try { resetForMenu(null, lastMenu); } catch (e) {} lastMenu = null; };
     P.V8._v15 = 1;
   }
